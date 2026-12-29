@@ -1,74 +1,332 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MineDev Clinic Demo — AI Receptionist for Gulf Clinics</title>
-<meta name="description" content="Demo: after-hours WhatsApp booking assistant for a fictional Gulf clinic. Built by MineDev.">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noor Dental & Aesthetics — Demo by MineDev</title>
+<meta name="description" content="Premium demo: AI WhatsApp receptionist for a fictional Gulf clinic. Built by MineDev.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#06130d;color:#eafff3}
-a{color:#7CFFB2}.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}
-.badge{display:inline-block;background:#123d27;border:1px solid #2b7a4b;color:#9dffc4;padding:6px 12px;border-radius:999px;font-size:13px}
-h1{font-size:clamp(36px,6vw,68px);line-height:1.02;margin:18px 0}h1 span{color:#39e07a}
-.sub{font-size:19px;color:#b9d8c5;max-width:720px;line-height:1.55}
-.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;margin-top:34px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
-.card{background:linear-gradient(160deg,#0b2417,#081a10);border:1px solid #1e4d32;border-radius:22px;padding:24px;box-shadow:0 20px 60px #0008}
-.phone{background:#0b141a;border-radius:28px;padding:16px;border:1px solid #234}
-.chat{display:flex;flex-direction:column;gap:10px;min-height:340px}
-.msg{max-width:82%;padding:11px 14px;border-radius:16px;line-height:1.45;font-size:15px;opacity:0;transform:translateY(8px);transition:.45s}
-.msg.show{opacity:1;transform:none}.them{background:#1f2c34;align-self:flex-start}.us{background:#005c4b;align-self:flex-end}
-.time{font-size:11px;color:#9fb3ad;text-align:right;margin-top:4px}
-.btn{background:#22c55e;color:#04150a;border:0;padding:13px 20px;border-radius:999px;font-weight:800;cursor:pointer;font-size:16px}
-.btn2{background:transparent;color:#9dffc4;border:1px solid #2b7a4b;padding:12px 18px;border-radius:999px;font-weight:700;cursor:pointer}
-.slots{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.slot{border:1px solid #2b7a4b;background:#0e2b1a;color:#dfffe9;padding:10px 14px;border-radius:999px;cursor:pointer}
-.slot.sel{background:#22c55e;color:#04150a;font-weight:800}
-.bar{height:12px;background:#123524;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#a3e635)}
-.row{display:flex;justify-content:space-between;gap:12px;margin:16px 0 6px}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}@media(max-width:700px){.kpis{grid-template-columns:1fr}}
-.kpi{background:#0b2417;border:1px solid #1e4d32;border-radius:18px;padding:18px}.kpi b{font-size:28px;color:#39e07a}
-small{color:#8fb59d}footer{margin-top:40px;color:#8fb59d}
-</style></head><body><div class="wrap">
-<span class="badge">DEMO — fictional clinic, no client results claimed</span>
-<h1>11:40 pm. Patient messages.<br><span>Your clinic replies in seconds.</span></h1>
-<p class="sub">Noor Dental &amp; Aesthetics (fictional, Dubai) — an AI receptionist on WhatsApp that answers after hours, books the appointment, and reminds the patient so the chair does not sit empty.</p>
-<p><button class="btn" onclick="play()">▶ Play the 11:40 pm chat</button> <button class="btn2" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Try booking</button></p>
+:root{--ink:#0c2b26;--teal:#0e7c66;--teal2:#12a37f;--mint:#e7f5ef;--cream:#fbf7f0;--gold:#c9a35c;--mut:#5c726b;--line:#dce8e2;--wa:#075e54;--wabg:#ece5dd;--bubble:#dcf8c6}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+.demo-bar{background:var(--ink);color:#cfe8dc;text-align:center;font-size:13px;padding:9px 16px;letter-spacing:.02em}
+.demo-bar b{color:#fff}
+nav{position:sticky;top:0;z-index:50;background:rgba(251,247,240,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px}
+.logo{display:flex;align-items:center;gap:11px;font-family:Fraunces,serif;font-size:22px}
+.logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,var(--teal),#0a4f42);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 8px 20px rgba(14,124,102,.35)}
+.logo small{display:block;font-family:Inter;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.nav-links{display:flex;gap:28px;font-size:15px;font-weight:500;color:#33524a}
+@media(max-width:820px){.nav-links{display:none}}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--teal);color:#fff;border:0;padding:14px 26px;border-radius:999px;font-weight:700;font-size:15.5px;cursor:pointer;box-shadow:0 12px 28px rgba(14,124,102,.32);transition:.25s}
+.btn:hover{transform:translateY(-2px);background:var(--teal2);box-shadow:0 16px 34px rgba(14,124,102,.4)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid #b9d2c7;box-shadow:none}
+.btn.ghost:hover{border-color:var(--teal);color:var(--teal)}
+.btn.sm{padding:11px 20px;font-size:14.5px}
+/* HERO */
+.hero{position:relative;padding:72px 0 84px;background:radial-gradient(900px 500px at 88% -10%,#cdeede 0,transparent 60%),radial-gradient(700px 420px at -10% 30%,#f3e7cf 0,transparent 55%),var(--cream)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr}.hero{padding:48px 0 60px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:600;color:var(--teal);box-shadow:0 4px 14px rgba(12,43,38,.06)}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-size:clamp(42px,5.6vw,68px);margin:22px 0 18px}
+h1 em{font-style:italic;color:var(--teal)}
+.lead{font-size:19px;color:#3d5a52;max-width:540px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 34px}
+.trust{display:flex;gap:34px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+.trust div b{font-family:Fraunces,serif;font-size:27px;display:block}
+.trust div span{font-size:13.5px;color:var(--mut)}
+.stars{color:var(--gold);letter-spacing:2px}
+/* PHONE */
+.phone-wrap{position:relative;justify-self:center}
+.glow{position:absolute;inset:8% -6% -4%;background:radial-gradient(closest-side,rgba(18,163,127,.35),transparent);filter:blur(30px);z-index:0}
+.phone{position:relative;z-index:1;width:min(370px,92vw);background:#111;border-radius:46px;padding:11px;box-shadow:0 40px 90px rgba(12,43,38,.35),inset 0 0 0 2px #333;transform:rotate(1.2deg)}
+.screen{background:var(--wabg);border-radius:37px;overflow:hidden;display:flex;flex-direction:column;height:600px}
+@media(max-width:480px){.screen{height:560px}}
+.wa-head{background:var(--wa);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(140deg,#f6e3ba,#c9a35c);display:grid;place-items:center;font-family:Fraunces,serif;font-size:19px;color:#5c4514;flex:none}
+.wa-head b{font-size:16px;display:block;line-height:1.2}
+.wa-head span{font-size:12.5px;color:#bfe3d8}
+.wa-head .icons{margin-left:auto;letter-spacing:14px;font-size:17px;opacity:.9}
+.chat{flex:1;padding:16px 13px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background-image:radial-gradient(rgba(0,0,0,.045) 1px,transparent 1px);background-size:22px 22px}
+.day{align-self:center;background:#e1f3fb;color:#4a6b74;font-size:11.5px;font-weight:600;padding:5px 12px;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.msg{max-width:84%;padding:9px 12px 7px;border-radius:11px;font-size:14.5px;line-height:1.42;box-shadow:0 1px 2px rgba(0,0,0,.16);opacity:0;transform:translateY(10px) scale(.97);transition:.4s cubic-bezier(.2,.9,.3,1.2);position:relative}
+.msg.show{opacity:1;transform:none}
+.msg.them{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.msg.us{background:var(--bubble);align-self:flex-end;border-top-right-radius:2px}
+.meta{float:right;font-size:11px;color:#7d8f88;margin:8px 0 0 10px}
+.ticks{color:#34b7f1;font-weight:700;letter-spacing:-3px}
+.typing{align-self:flex-start;background:#fff;border-radius:11px;border-top-left-radius:2px;padding:13px 16px;display:none;gap:5px;box-shadow:0 1px 2px rgba(0,0,0,.16)}
+.typing.on{display:flex}.typing i{width:8px;height:8px;border-radius:50%;background:#9db3ab;animation:bounce 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.quick{display:flex;gap:8px;flex-wrap:wrap;padding:4px 2px}
+.quick button{background:#fff;border:1.5px solid #bfe0d2;color:var(--teal);font-weight:600;font-size:13.5px;padding:8px 14px;border-radius:999px;cursor:pointer;transition:.2s}
+.quick button:hover{background:var(--mint)}
+.wa-input{display:flex;align-items:center;gap:9px;padding:10px 12px}
+.wa-input .box{flex:1;background:#fff;border-radius:999px;padding:12px 17px;color:#8a9a94;font-size:14.5px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.wa-input .send{width:46px;height:46px;border-radius:50%;background:#00a884;color:#fff;display:grid;place-items:center;font-size:19px;flex:none;box-shadow:0 4px 12px rgba(0,168,132,.45)}
+.float-card{position:absolute;z-index:2;background:#fff;border-radius:16px;padding:13px 17px;box-shadow:0 18px 44px rgba(12,43,38,.18);font-size:13.5px;display:flex;gap:11px;align-items:center;animation:floaty 5s ease-in-out infinite}
+.float-card b{display:block;font-size:14.5px}.float-card span{color:var(--mut)}
+.fc1{top:6%;left:-88px}.fc2{bottom:9%;right:-78px;animation-delay:2.2s}
+@media(max-width:1080px){.fc1{left:-8px}.fc2{right:-4px}}
+@media(max-width:560px){.float-card{display:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.ic{width:38px;height:38px;border-radius:11px;background:var(--mint);display:grid;place-items:center;font-size:18px;flex:none}
+/* SECTIONS */
+section{padding:84px 0}
+.sec-head{max-width:680px;margin-bottom:44px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+h2{font-size:clamp(32px,4vw,46px);margin:12px 0 14px}
+.sec-head p{color:var(--mut);font-size:17.5px}
+.reveal{opacity:0;transform:translateY(28px);transition:.8s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.treats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:920px){.treats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.treats{grid-template-columns:1fr}}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 24px;transition:.3s;cursor:pointer}
+.tcard:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(12,43,38,.12);border-color:#bfe0d2}
+.tcard .ic{width:52px;height:52px;font-size:25px;border-radius:15px;margin-bottom:18px}
+.tcard h3{font-size:21px;margin-bottom:8px}
+.tcard p{color:var(--mut);font-size:15px}
+.tcard .from{margin-top:16px;font-size:13.5px;font-weight:700;color:var(--teal)}
+/* BOOKING */
+.book-sec{background:var(--ink);color:#eaf5f0;border-radius:38px;margin:0 14px;padding:76px 0;position:relative;overflow:hidden}
+.book-sec:before{content:"";position:absolute;inset:0;background:radial-gradient(700px 380px at 90% 0,rgba(18,163,127,.35),transparent 60%)}
+.book-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media(max-width:920px){.book-grid{grid-template-columns:1fr}}
+.book-sec h2{color:#fff}.book-sec .lead2{color:#a9c8bc;font-size:17.5px;max-width:480px}
+.steps{margin-top:36px;display:flex;flex-direction:column;gap:22px}
+.step{display:flex;gap:16px}.step .n{width:36px;height:36px;flex:none;border-radius:50%;border:1.5px solid #2c6b5a;color:#7fe3c3;display:grid;place-items:center;font-weight:800}
+.step b{display:block;color:#fff}.step span{color:#a9c8bc;font-size:15px}
+.widget{background:#fff;color:var(--ink);border-radius:26px;padding:30px;box-shadow:0 34px 80px rgba(0,0,0,.35)}
+.widget h3{font-size:24px;margin-bottom:4px}.widget .sub{color:var(--mut);font-size:14.5px;margin-bottom:22px}
+.wlabel{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:20px 0 11px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1.5px solid var(--line);background:#fff;padding:10px 16px;border-radius:999px;font-size:14.5px;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip.sel{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 8px 20px rgba(14,124,102,.3)}
+.widget .btn{width:100%;justify-content:center;margin-top:26px;padding:16px}
+.confirm{display:none;margin-top:20px;background:var(--mint);border:1px solid #bfe0d2;border-radius:16px;padding:17px 19px;font-size:15px}
+.confirm.show{display:block;animation:pop .45s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+/* AUDIT */
+.audit-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:920px){.audit-grid{grid-template-columns:1fr}}
+.bars{display:flex;flex-direction:column;gap:26px}
+.bar-row .top{display:flex;justify-content:space-between;gap:14px;margin-bottom:9px;font-size:15.5px}
+.bar-row .top b{color:var(--teal);white-space:nowrap}
+.track{height:13px;background:#e3ede8;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--teal),#2fce9f);transition:width 1.3s cubic-bezier(.2,.7,.3,1)}
+.fill.warn{background:linear-gradient(90deg,#d97706,#f5b04c)}
+.note{font-size:13.5px;color:var(--mut);margin-top:8px}
+.quote{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:0 20px 50px rgba(12,43,38,.08)}
+.quote p{font-family:Fraunces,serif;font-size:22px;line-height:1.45}
+.quote .who{margin-top:20px;display:flex;gap:13px;align-items:center;font-size:14.5px}
+.quote .who span{color:var(--mut);display:block;font-size:13.5px}
+/* CTA + FOOTER */
+.cta{text-align:center;padding:90px 0}
+.cta h2{font-size:clamp(36px,5vw,56px)}
+.cta p{color:var(--mut);font-size:18px;max-width:560px;margin:0 auto 32px}
+footer{background:var(--ink);color:#a9c8bc;padding:52px 0 40px;font-size:14.5px}
+.foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+footer b{color:#fff}
+.wa-fab{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 34px rgba(37,211,102,.5);animation:pulse 2.4s infinite;cursor:pointer;border:0}
+.wa-fab svg{width:31px;height:31px;fill:#fff}
+</style></head><body>
 
-<div class="grid">
-<section class="card"><h2>After-hours WhatsApp simulation</h2><div class="phone"><div class="chat" id="chat"></div></div>
-<p><small>Simulation only. In a live build this connects to the clinic's own WhatsApp number and calendar.</small></p></section>
+<div class="demo-bar"><b>DEMO</b> — fictional clinic built by MineDev to show the system. No real patients, no client results claimed.</div>
 
-<section class="card" id="book"><h2>Book in 20 seconds</h2><p>Pick a treatment and slot — the assistant confirms and schedules the reminder.</p>
-<div class="slots" id="treat"><button class="slot sel">Dental check-up</button><button class="slot">Teeth whitening</button><button class="slot">Botox consult</button><button class="slot">Skin facial</button></div>
-<div class="slots" id="slots"><button class="slot">Tomorrow 10:00</button><button class="slot sel">Tomorrow 12:30</button><button class="slot">Tomorrow 16:00</button><button class="slot">Thu 11:00</button></div>
+<nav><div class="wrap nav-in">
+<a class="logo" href="#"><span class="logo-mark">N</span><span>Noor Dental<small>&amp; Aesthetics · Dubai</small></span></a>
+<div class="nav-links"><a href="#treatments">Treatments</a><a href="#book">Book</a><a href="#audit">Enquiry Audit</a><a href="#demo-chat">Live Demo</a></div>
+<a class="btn sm" href="#book">Book appointment</a>
+</div></nav>
+
+<header class="hero"><div class="wrap hero-grid">
+<div>
+<span class="eyebrow"><span class="dot"></span> Reception open now — replies in seconds, 24/7</span>
+<h1>11:40 pm. A patient messages. <em>Your clinic already replied.</em></h1>
+<p class="lead">Noor Dental &amp; Aesthetics is a fictional Dubai clinic. Its WhatsApp receptionist answers after hours, books the chair, and sends reminders — so enquiries stop leaking to the clinic down the road.</p>
+<div class="hero-cta">
+<button class="btn" onclick="replay()">▶&nbsp; Replay the 11:40 pm chat</button>
+<a class="btn ghost" href="#book">Try booking yourself</a>
+</div>
+<div class="trust">
+<div><b><span class="stars">★★★★★</span> 4.9</b><span>Demo rating visual</span></div>
+<div><b><span data-count="24">0</span>/7</b><span>WhatsApp replies</span></div>
+<div><b><span data-count="3">0</span> taps</b><span>Message to confirmed</span></div>
+<div><b>1</b><span>Number patients already use</span></div>
+</div>
+</div>
+
+<div class="phone-wrap" id="demo-chat">
+<div class="glow"></div>
+<div class="float-card fc1"><span class="ic">⚡</span><div><b>Replied in 4 seconds</b><span>11:40 pm, front desk closed</span></div></div>
+<div class="float-card fc2"><span class="ic">🪑</span><div><b>Chair booked</b><span>Tomorrow 12:30 · reminder set</span></div></div>
+<div class="phone"><div class="screen">
+<div class="wa-head"><span class="avatar">N</span><div><b>Noor Dental &amp; Aesthetics</b><span id="wa-status">online</span></div><span class="icons">📹 📞 ⋮</span></div>
+<div class="chat" id="chat"><span class="day">TODAY</span><div class="typing" id="typing"><i></i><i></i><i></i></div></div>
+<div class="wa-input"><div class="box">Message</div><div class="send">➤</div></div>
+</div></div>
+</div>
+</div></header>
+
+<section id="treatments"><div class="wrap">
+<div class="sec-head reveal"><span class="kicker">Treatments</span><h2>Care patients can book<br>without calling anyone</h2><p>Every treatment below is bookable inside the same WhatsApp thread — no forms, no phone tag, no “we will call you back”.</p></div>
+<div class="treats">
+<div class="tcard reveal" onclick="pickTreat('Dental check-up')"><span class="ic">🦷</span><h3>Dental check-up</h3><p>Exam, cleaning guidance and a clear next-step plan in one visit.</p><div class="from">Book on WhatsApp →</div></div>
+<div class="tcard reveal" onclick="pickTreat('Teeth whitening')"><span class="ic">✨</span><h3>Teeth whitening</h3><p>Shade assessment first, then a session timed around your week.</p><div class="from">Book on WhatsApp →</div></div>
+<div class="tcard reveal" onclick="pickTreat('Botox consult')"><span class="ic">💉</span><h3>Botox consult</h3><p>A doctor-led consult before anything is sold. Questions answered honestly.</p><div class="from">Book on WhatsApp →</div></div>
+<div class="tcard reveal" onclick="pickTreat('Skin facial')"><span class="ic">🌿</span><h3>Skin facial</h3><p>Skin analysis, treatment plan, and aftercare sent to your phone.</p><div class="from">Book on WhatsApp →</div></div>
+</div></div></section>
+
+<div class="book-sec" id="book"><div class="wrap book-grid">
+<div class="reveal">
+<span class="kicker" style="color:#7fe3c3">Booking, minus the friction</span>
+<h2>Confirmed before your coffee cools</h2>
+<p class="lead2">This is the exact flow a patient gets on WhatsApp. Try it — pick a treatment, pick a slot, done. Reminders handle the rest.</p>
+<div class="steps">
+<div class="step"><span class="n">1</span><div><b>Patient messages any time</b><span>11:40 pm counts. The assistant answers with real open slots.</span></div></div>
+<div class="step"><span class="n">2</span><div><b>Appointment confirmed in-thread</b><span>Calendar updated, front desk sees it in the morning list.</span></div></div>
+<div class="step"><span class="n">3</span><div><b>24h + 2h reminders</b><span>With reschedule button and location note. No-shows drop.</span></div></div>
+<div class="step"><span class="n">4</span><div><b>No reply? A task, not a surprise</b><span>Front desk gets a follow-up task before the chair sits empty.</span></div></div>
+</div>
+</div>
+<div class="widget reveal">
+<h3>Book an appointment</h3><p class="sub">Demo widget — nothing is sent anywhere.</p>
+<div class="wlabel">Treatment</div>
+<div class="chips" id="treat">
+<button class="chip sel">Dental check-up</button><button class="chip">Teeth whitening</button><button class="chip">Botox consult</button><button class="chip">Skin facial</button>
+</div>
+<div class="wlabel">Doctor</div>
+<div class="chips" id="doctor">
+<button class="chip sel">First available</button><button class="chip">Dr. Sara (demo)</button><button class="chip">Dr. Omar (demo)</button>
+</div>
+<div class="wlabel">Slot</div>
+<div class="chips" id="slots">
+<button class="chip">Tomorrow 10:00</button><button class="chip sel">Tomorrow 12:30</button><button class="chip">Tomorrow 16:00</button><button class="chip">Thu 11:00</button><button class="chip">Thu 15:30</button>
+</div>
 <button class="btn" onclick="confirmBook()">Confirm appointment</button>
-<p id="confirm" aria-live="polite"></p>
-<hr style="border-color:#1e4d32">
-<h3>No-show reminder flow</h3>
-<p>✅ Booked → WhatsApp confirmation<br>⏰ 24h before → reminder with reschedule button<br>⏰ 2h before → location + parking note<br>🔁 No reply → front desk gets a task, not a surprise empty chair</p>
-</section>
+<div class="confirm" id="confirm" aria-live="polite"></div>
 </div>
+</div></div>
 
-<section class="card" style="margin-top:26px"><h2>Enquiry leak audit — what we check first</h2>
-<div class="row"><span>After-hours reply speed</span><b>11:40 pm → seconds</b></div><div class="bar"><i style="width:92%"></i></div>
-<div class="row"><span>Booking path (taps to confirmed)</span><b>3 taps</b></div><div class="bar"><i style="width:85%"></i></div>
-<div class="row"><span>Reminder coverage</span><b>24h + 2h</b></div><div class="bar"><i style="width:88%"></i></div>
-<div class="row"><span>Unanswered enquiries visible to owner</span><b>Daily list</b></div><div class="bar"><i style="width:80%"></i></div>
-<p><small>Illustrative demo visual, not measured client data. A real audit names 3 specific gaps in your own enquiry path.</small></p></section>
+<section id="audit"><div class="wrap audit-grid">
+<div class="reveal">
+<span class="kicker">Enquiry leak audit</span>
+<h2>Where clinics quietly<br>lose patients</h2>
+<p style="color:var(--mut);font-size:17.5px;margin-bottom:36px">Before we build anything, we audit your enquiry path and name 3 specific gaps. This demo visual shows what “good” looks like against a typical leak.</p>
+<div class="bars" id="bars">
+<div class="bar-row"><div class="top"><span>After-hours reply speed</span><b>seconds, not next morning</b></div><div class="track"><div class="fill" data-w="94"></div></div></div>
+<div class="bar-row"><div class="top"><span>Booking path</span><b>3 taps to confirmed</b></div><div class="track"><div class="fill" data-w="88"></div></div></div>
+<div class="bar-row"><div class="top"><span>Reminder coverage</span><b>24h + 2h, automatic</b></div><div class="track"><div class="fill" data-w="90"></div></div></div>
+<div class="bar-row"><div class="top"><span>Typical clinic today (illustrative)</span><b>leaks after 6 pm</b></div><div class="track"><div class="fill warn" data-w="34"></div></div></div>
+</div>
+<p class="note">Illustrative demo visual, not measured client data. A real audit uses your own website, hours and enquiry path.</p>
+</div>
+<div class="quote reveal">
+<div class="stars">★★★★★</div>
+<p>“I messaged at night expecting a reply tomorrow. I was booked before I put my phone down.”</p>
+<div class="who"><span class="avatar">A</span><div><b>Demo patient quote</b><span>Written for this demo — not a real review</span></div></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:28px 0">
+<p style="font-size:19px">“We deliver the product fast and result oriented.”</p>
+<div class="who"><span class="avatar" style="background:linear-gradient(140deg,#123d27,#0e7c66);color:#fff">M</span><div><b>MineDev</b><span>Web apps &amp; AI automation</span></div></div>
+</div>
+</div></section>
 
-<div class="kpis">
-<div class="kpi"><b>24/7</b><p>Replies when the front desk is closed</p></div>
-<div class="kpi"><b>1 number</b><p>Same WhatsApp patients already use</p></div>
-<div class="kpi"><b>Fast</b><p>We deliver the product fast and result oriented</p></div>
-</div>
-<footer>Built by <b>MineDev</b> — web apps &amp; AI automation. Demo clinic is fictional. Reply “send” to an outreach email for a 3-gap audit of your clinic.</footer>
-</div>
+<div class="cta"><div class="wrap reveal">
+<span class="kicker">Your clinic next</span>
+<h2>Want the 3 gaps in<br>your enquiry path?</h2>
+<p>Reply <b>“send”</b> to our email and we will send a short written audit of your clinic — specific, honest, no pricing pitch inside.</p>
+<a class="btn" href="#demo-chat" onclick="replay()">Watch the demo again</a>
+</div></div>
+
+<footer><div class="wrap foot">
+<div><b>Noor Dental &amp; Aesthetics</b><br>Fictional demo clinic · Dubai<br>Built by <b>MineDev</b> — web apps &amp; AI automation</div>
+<div>Treatments · Book · Enquiry Audit<br><span style="font-size:13px">Demo only. No real appointments are taken on this page.</span></div>
+</div></footer>
+
+<button class="wa-fab" aria-label="WhatsApp demo" onclick="document.getElementById('demo-chat').scrollIntoView({behavior:'smooth'});replay()">
+<svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.4 7L4.6 28l6.3-1.7c1.6.9 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.6 0-3.2-.4-4.6-1.3l-.3-.2-3.4.9.9-3.3-.2-.3c-1-1.5-1.5-3.2-1.5-5C6.9 10.6 11 6.6 16 6.6s9.1 4 9.1 9-4.1 9.2-9.1 9.2zm5-6.9c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-2.3-1.1-3.8-2.5-5-4.4-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.1-.5l-.9-2.1c-.2-.6-.5-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.6-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.2-.2-.5-.3z"/></svg>
+</button>
+
 <script>
-const lines=[
-['them','Hi, do you have a slot tomorrow for a check-up? My tooth hurts.','11:40 pm'],
-['us','Hello, this is Noor Dental. Sorry to hear that. Tomorrow we have 10:00, 12:30 and 16:00. Which suits you?','11:40 pm'],
-['them','12:30 please.','11:41 pm'],
-['us','Booked: tomorrow 12:30, dental check-up. I will send a reminder tomorrow morning. Anything else?','11:41 pm'],
-['them','That was fast, thank you!','11:42 pm']];
-let played=false;
-function play(){const c=document.getElementById('chat');c.innerHTML='';lines.forEach((l,i)=>{const d=document.createElement('div');d.className='msg '+l[0];d.innerHTML=l[1]+'<div class="time">'+l[2]+'</div>';c.appendChild(d);setTimeout(()=>d.classList.add('show'),350*(i+1));});played=true;}
-document.querySelectorAll('.slots').forEach(g=>g.addEventListener('click',e=>{if(e.target.classList.contains('slot')){g.querySelectorAll('.slot').forEach(s=>s.classList.remove('sel'));e.target.classList.add('sel');}}));
-function confirmBook(){const t=document.querySelector('#treat .sel').textContent,s=document.querySelector('#slots .sel').textContent;
-document.getElementById('confirm').innerHTML='✅ <b>Confirmed (demo):</b> '+t+' — '+s+'. WhatsApp confirmation + 24h/2h reminders scheduled.';}
+const chat=document.getElementById('chat'),typing=document.getElementById('typing'),statusEl=document.getElementById('wa-status');
+const script=[
+ {who:'them',text:'Hi, do you have a slot tomorrow for a check-up? My tooth has been hurting since evening.',time:'11:40 pm',wait:700},
+ {who:'us',text:'Hello, this is Noor Dental. Sorry to hear that — let us get you seen. Tomorrow we have <b>10:00</b>, <b>12:30</b> and <b>16:00</b>. Which suits you?',time:'11:40 pm',wait:1500},
+ {who:'them',text:'12:30 please 🙏',time:'11:41 pm',wait:1100},
+ {who:'us',text:'✅ Booked: <b>tomorrow 12:30</b>, dental check-up with Dr. Sara. I will remind you in the morning. Please arrive 10 minutes early.',time:'11:41 pm',wait:1600},
+ {who:'them',text:'That was fast. Thank you!',time:'11:42 pm',wait:1000},
+ {who:'us',text:'You are welcome. If the pain gets worse tonight, reply here and we will guide you. 🌙',time:'11:42 pm',wait:1500}
+];
+let timers=[];
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function addMsg(m){
+ const d=document.createElement('div');d.className='msg '+m.who;
+ d.innerHTML=m.text+'<span class="meta">'+m.time+(m.who==='us'?' <span class="ticks">✓✓</span>':'')+'</span>';
+ chat.insertBefore(d,typing);requestAnimationFrame(()=>d.classList.add('show'));
+ chat.scrollTop=chat.scrollHeight;
+}
+function play(){
+ clearTimers();
+ chat.querySelectorAll('.msg,.quick').forEach(e=>e.remove());
+ let t=350;
+ script.forEach(m=>{
+  if(m.who==='us'){
+   timers.push(setTimeout(()=>{typing.classList.add('on');statusEl.textContent='typing…';chat.scrollTop=chat.scrollHeight},t));
+   t+=m.wait;
+   timers.push(setTimeout(()=>{typing.classList.remove('on');statusEl.textContent='online';addMsg(m)},t));
+  }else{
+   t+=m.wait;timers.push(setTimeout(()=>addMsg(m),t));
+  }
+  t+=420;
+ });
+ timers.push(setTimeout(()=>{
+  const q=document.createElement('div');q.className='quick';
+  q.innerHTML='<button onclick="quickReply(this)">📍 Send location</button><button onclick="quickReply(this)">🔁 Reschedule</button>';
+  chat.insertBefore(q,typing);chat.scrollTop=chat.scrollHeight;
+ },t+300));
+}
+function quickReply(btn){
+ btn.parentElement.remove();
+ addMsg({who:'them',text:btn.textContent.replace(/^\S+\s/,''),time:'11:43 pm'});
+ setTimeout(()=>{typing.classList.add('on');statusEl.textContent='typing…'},500);
+ setTimeout(()=>{typing.classList.remove('on');statusEl.textContent='online';
+  addMsg({who:'us',text:btn.textContent.includes('location')
+   ?'📍 Noor Dental, JLT Cluster Y, Dubai. Parking is available in the basement — show this message at reception.'
+   :'No problem. Tomorrow <b>16:00</b> or Thursday <b>11:00</b> are open. Reply with the one you prefer.',time:'11:43 pm'});
+ },1900);
+}
+function replay(){play()}
+document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{
+ if(e.target.classList.contains('chip')){g.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));e.target.classList.add('sel');
+  document.getElementById('confirm').classList.remove('show');}
+}));
+function pickTreat(name){
+ document.querySelectorAll('#treat .chip').forEach(c=>c.classList.toggle('sel',c.textContent===name));
+ document.getElementById('book').scrollIntoView({behavior:'smooth'});
+}
+function confirmBook(){
+ const t=document.querySelector('#treat .sel').textContent,
+       d=document.querySelector('#doctor .sel').textContent,
+       s=document.querySelector('#slots .sel').textContent,
+       c=document.getElementById('confirm');
+ c.innerHTML='✅ <b>Confirmed (demo):</b> '+t+' · '+d+' · '+s+'.<br>WhatsApp confirmation sent, 24h + 2h reminders scheduled.';
+ c.classList.remove('show');void c.offsetWidth;c.classList.add('show');
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+ if(!e.isIntersecting)return;e.target.classList.add('in');
+ e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
+ io.unobserve(e.target);
+}),{threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-count]').forEach(el=>{
+ const target=+el.dataset.count;let n=0;
+ const iv=setInterval(()=>{n++;el.textContent=n;if(n>=target)clearInterval(iv)},target>10?55:220);
+});
 play();
 </script></body></html>
