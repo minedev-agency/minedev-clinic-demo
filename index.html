@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MineDev Clinic Demo — AI Receptionist for Gulf Clinics</title>
+<meta name="description" content="Demo: after-hours WhatsApp booking assistant for a fictional Gulf clinic. Built by MineDev.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#06130d;color:#eafff3}
+a{color:#7CFFB2}.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}
+.badge{display:inline-block;background:#123d27;border:1px solid #2b7a4b;color:#9dffc4;padding:6px 12px;border-radius:999px;font-size:13px}
+h1{font-size:clamp(36px,6vw,68px);line-height:1.02;margin:18px 0}h1 span{color:#39e07a}
+.sub{font-size:19px;color:#b9d8c5;max-width:720px;line-height:1.55}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;margin-top:34px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(160deg,#0b2417,#081a10);border:1px solid #1e4d32;border-radius:22px;padding:24px;box-shadow:0 20px 60px #0008}
+.phone{background:#0b141a;border-radius:28px;padding:16px;border:1px solid #234}
+.chat{display:flex;flex-direction:column;gap:10px;min-height:340px}
+.msg{max-width:82%;padding:11px 14px;border-radius:16px;line-height:1.45;font-size:15px;opacity:0;transform:translateY(8px);transition:.45s}
+.msg.show{opacity:1;transform:none}.them{background:#1f2c34;align-self:flex-start}.us{background:#005c4b;align-self:flex-end}
+.time{font-size:11px;color:#9fb3ad;text-align:right;margin-top:4px}
+.btn{background:#22c55e;color:#04150a;border:0;padding:13px 20px;border-radius:999px;font-weight:800;cursor:pointer;font-size:16px}
+.btn2{background:transparent;color:#9dffc4;border:1px solid #2b7a4b;padding:12px 18px;border-radius:999px;font-weight:700;cursor:pointer}
+.slots{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.slot{border:1px solid #2b7a4b;background:#0e2b1a;color:#dfffe9;padding:10px 14px;border-radius:999px;cursor:pointer}
+.slot.sel{background:#22c55e;color:#04150a;font-weight:800}
+.bar{height:12px;background:#123524;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#a3e635)}
+.row{display:flex;justify-content:space-between;gap:12px;margin:16px 0 6px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}@media(max-width:700px){.kpis{grid-template-columns:1fr}}
+.kpi{background:#0b2417;border:1px solid #1e4d32;border-radius:18px;padding:18px}.kpi b{font-size:28px;color:#39e07a}
+small{color:#8fb59d}footer{margin-top:40px;color:#8fb59d}
+</style></head><body><div class="wrap">
+<span class="badge">DEMO — fictional clinic, no client results claimed</span>
+<h1>11:40 pm. Patient messages.<br><span>Your clinic replies in seconds.</span></h1>
+<p class="sub">Noor Dental &amp; Aesthetics (fictional, Dubai) — an AI receptionist on WhatsApp that answers after hours, books the appointment, and reminds the patient so the chair does not sit empty.</p>
+<p><button class="btn" onclick="play()">▶ Play the 11:40 pm chat</button> <button class="btn2" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Try booking</button></p>
+
+<div class="grid">
+<section class="card"><h2>After-hours WhatsApp simulation</h2><div class="phone"><div class="chat" id="chat"></div></div>
+<p><small>Simulation only. In a live build this connects to the clinic's own WhatsApp number and calendar.</small></p></section>
+
+<section class="card" id="book"><h2>Book in 20 seconds</h2><p>Pick a treatment and slot — the assistant confirms and schedules the reminder.</p>
+<div class="slots" id="treat"><button class="slot sel">Dental check-up</button><button class="slot">Teeth whitening</button><button class="slot">Botox consult</button><button class="slot">Skin facial</button></div>
+<div class="slots" id="slots"><button class="slot">Tomorrow 10:00</button><button class="slot sel">Tomorrow 12:30</button><button class="slot">Tomorrow 16:00</button><button class="slot">Thu 11:00</button></div>
+<button class="btn" onclick="confirmBook()">Confirm appointment</button>
+<p id="confirm" aria-live="polite"></p>
+<hr style="border-color:#1e4d32">
+<h3>No-show reminder flow</h3>
+<p>✅ Booked → WhatsApp confirmation<br>⏰ 24h before → reminder with reschedule button<br>⏰ 2h before → location + parking note<br>🔁 No reply → front desk gets a task, not a surprise empty chair</p>
+</section>
+</div>
+
+<section class="card" style="margin-top:26px"><h2>Enquiry leak audit — what we check first</h2>
+<div class="row"><span>After-hours reply speed</span><b>11:40 pm → seconds</b></div><div class="bar"><i style="width:92%"></i></div>
+<div class="row"><span>Booking path (taps to confirmed)</span><b>3 taps</b></div><div class="bar"><i style="width:85%"></i></div>
+<div class="row"><span>Reminder coverage</span><b>24h + 2h</b></div><div class="bar"><i style="width:88%"></i></div>
+<div class="row"><span>Unanswered enquiries visible to owner</span><b>Daily list</b></div><div class="bar"><i style="width:80%"></i></div>
+<p><small>Illustrative demo visual, not measured client data. A real audit names 3 specific gaps in your own enquiry path.</small></p></section>
+
+<div class="kpis">
+<div class="kpi"><b>24/7</b><p>Replies when the front desk is closed</p></div>
+<div class="kpi"><b>1 number</b><p>Same WhatsApp patients already use</p></div>
+<div class="kpi"><b>Fast</b><p>We deliver the product fast and result oriented</p></div>
+</div>
+<footer>Built by <b>MineDev</b> — web apps &amp; AI automation. Demo clinic is fictional. Reply “send” to an outreach email for a 3-gap audit of your clinic.</footer>
+</div>
+<script>
+const lines=[
+['them','Hi, do you have a slot tomorrow for a check-up? My tooth hurts.','11:40 pm'],
+['us','Hello, this is Noor Dental. Sorry to hear that. Tomorrow we have 10:00, 12:30 and 16:00. Which suits you?','11:40 pm'],
+['them','12:30 please.','11:41 pm'],
+['us','Booked: tomorrow 12:30, dental check-up. I will send a reminder tomorrow morning. Anything else?','11:41 pm'],
+['them','That was fast, thank you!','11:42 pm']];
+let played=false;
+function play(){const c=document.getElementById('chat');c.innerHTML='';lines.forEach((l,i)=>{const d=document.createElement('div');d.className='msg '+l[0];d.innerHTML=l[1]+'<div class="time">'+l[2]+'</div>';c.appendChild(d);setTimeout(()=>d.classList.add('show'),350*(i+1));});played=true;}
+document.querySelectorAll('.slots').forEach(g=>g.addEventListener('click',e=>{if(e.target.classList.contains('slot')){g.querySelectorAll('.slot').forEach(s=>s.classList.remove('sel'));e.target.classList.add('sel');}}));
+function confirmBook(){const t=document.querySelector('#treat .sel').textContent,s=document.querySelector('#slots .sel').textContent;
+document.getElementById('confirm').innerHTML='✅ <b>Confirmed (demo):</b> '+t+' — '+s+'. WhatsApp confirmation + 24h/2h reminders scheduled.';}
+play();
+</script></body></html>
